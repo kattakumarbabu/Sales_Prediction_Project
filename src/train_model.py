@@ -9,7 +9,7 @@ print("Starting the Machine Learning process...\n")
 
 # 2. LOADING AND CLEANING THE DATA
 # We load the CSV file into a "DataFrame" (think of it like an Excel sheet in Python)
-df = pd.read_csv("data/Advertising.csv")
+df = pd.read_csv("../data/Advertising.csv")
 
 # The first column is just row numbers, which is useless for prediction. We drop it.
 df = df.drop(df.columns[0], axis=1) 

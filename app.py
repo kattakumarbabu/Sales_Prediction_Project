@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+import seaborn as sns
 import streamlit as st
 import pandas as pd
 from sklearn.linear_model import LinearRegression
@@ -62,5 +64,18 @@ st.info("""
 **💡 Data Insights from our ML Model:**
 * **Radio** provides the highest return on investment. 
 * **TV** provides a steady, reliable return.
-* **Newspaper** spending has almost zero impact on total sales.
+* **News
+        paper** spending has almost zero impact on total sales.
 """)
+# --- 6. VISUALIZATION (Using Seaborn!) ---
+st.write("---")
+st.subheader("📊 Advertising Impact Visualization")
+st.write("This chart shows how much 1 unit of spend on each platform increases total sales.")
+
+# Create the graph
+fig, ax = plt.subplots(figsize=(8, 4))
+sns.barplot(x=['TV', 'Radio', 'Newspaper'], y=model.coef_, ax=ax, palette="viridis")
+ax.set_ylabel("Sales Increase per Unit Spent")
+
+# Display the graph in Streamlit
+st.pyplot(fig)
